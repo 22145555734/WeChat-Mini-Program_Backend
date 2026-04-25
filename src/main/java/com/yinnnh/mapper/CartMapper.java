@@ -6,6 +6,7 @@ import com.yinnnh.pojo.vo.CartVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -20,4 +21,8 @@ public interface CartMapper extends BaseMapper<Cart> {
             "WHERE c.user_id = #{userId} AND c.deleted = 0 " +
             "ORDER BY c.create_time DESC")
     List<CartVO> selectCartList(@Param("userId") Long userId);
+
+
+    @Update("UPDATE cart SET selected = #{checked} WHERE user_id = #{userId} AND deleted = 0")
+    void checkAllCartItems(@Param("userId") Long userId, @Param("checked") Integer checked);
 }

@@ -25,8 +25,11 @@ import java.util.Map;
 public class UserServiceImpl implements UserService {
     @Autowired
     private UserMapper userMapper;
+    @Autowired
     private RedisUtil redisUtil;
+    @Autowired
     private HttpServletRequest request;
+    @Autowired
     private JwtUtil jwtUtil;
 
     //用户登录
@@ -103,10 +106,14 @@ public class UserServiceImpl implements UserService {
         return Result.success("恭喜您注册成功！");
     }
 
+
     //用户登出
     @Override
-    public Result<String> logout() {
-        //redisUtil.deleteToken(token);
+    public Result<String> logout(Long userId) {
+        // 这里可以做的事：
+        // 1. 记录登出日志：比如把 userId、登出时间、IP 存入数据库（可选）
+        // 2. 以后加 Redis 黑名单时，这里可以把 Token 存进去
+        System.out.println("用户 " + userId + " 已登出");
         return Result.success("退出成功");
     }
 
@@ -135,13 +142,10 @@ public class UserServiceImpl implements UserService {
         if (existUser == null) {
             return Result.error(400, "更新失败，用户不存在");
         }
-
-        // 2. 把旧密码填回去（保证数据库不会报错）
+        // 2. 只锁住「用户名不能改」—— 仅此一个限制，避免改了用户名之后登不上账号的低级bug
         user.setUsername(existUser.getUsername());
-        user.setPassword(existUser.getPassword());
-        user.setEmail(existUser.getEmail());
-        user.setPhone(existUser.getPhone());
-        // 3. 这一句就够了，直接更新
+        //这一句够了MyBatis-Plus updateById 默认规则：
+        //字段为 null → 不拼接到 update sql 里，不修改原值
         userMapper.updateById(user);
 
         return Result.success("更新成功");

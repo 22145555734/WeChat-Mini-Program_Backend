@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserAddress {
+public class Address {
     private Long id;
     private Long userId;
     private String receiverName;

@@ -12,7 +12,7 @@ public interface UserService {
 
     Result register(UserRegisterDTO userRegisterDTO);
 
-    Result<String> logout();
+    Result<String> logout(Long user_id);
 
 
     Result<User> getUserInfo(Long userid);

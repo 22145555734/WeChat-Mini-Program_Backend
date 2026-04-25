@@ -16,7 +16,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(loginInterceptor)
-                .addPathPatterns("/**") // 拦截所有请求
-                .excludePathPatterns("/api/user/login"); // 放行登录接口
+                .addPathPatterns("/**"); // 拦截所有请求
     }
 }

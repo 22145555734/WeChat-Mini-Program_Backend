@@ -24,6 +24,18 @@ mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 逻辑删除的字段名（和你表里的deleted对应）
+      logic-delete-field: deleted
+      # 逻辑已删除值（标记为1）
+      logic-delete-value: 1
+      # 逻辑未删除值（正常数据为0）
+      logic-not-delete-value: 0
+
+
+
+
 
 aliyun:
   oss:
