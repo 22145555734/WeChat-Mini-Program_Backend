@@ -4,35 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d33c95f9-ae19-4a28-a924-4662565c4537" name="更改" comment="张宇豪：后端架构搭建user,cart,book,category,还剩下address和order">
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/controller/OrderItemController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/OrderItemMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/dto/AddressAddDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/vo/AddressVO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/vo/OrderItemVO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/vo/OrderVO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/OrderItemService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/impl/OrderItemServiceImpl.java" afterDir="false" />
+    <list default="true" id="d33c95f9-ae19-4a28-a924-4662565c4537" name="更改" comment="张宇豪：后端架构搭建user,cart,book,category,address,还剩下和order">
+      <change afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/dto/PayOrderDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/common/ResultEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/common/ResultEnum.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/controller/AddressController.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/controller/AddressController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/controller/OrderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/controller/OrderController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/handler/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/handler/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/interceptor/LoginInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/interceptor/LoginInterceptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/AddressMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/AddressMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/BookMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/BookMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Address.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Address.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Book.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Book.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/BookImage.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/BookImage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Cart.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Cart.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Category.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/Order.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/OrderItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/pojo/entity/OrderItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/AddressService.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/AddressService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/OrderMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/mapper/OrderMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/OrderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/impl/AddressServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/impl/AddressServiceImpl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/impl/OrderServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/java/com/yinnnh/service/impl/OrderServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/WeChat/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/WeChat/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,7 +115,7 @@
       <workItem from="1777015838505" duration="6794000" />
       <workItem from="1777077100278" duration="93000" />
       <workItem from="1777077212116" duration="23144000" />
-      <workItem from="1777249674058" duration="8016000" />
+      <workItem from="1777249674058" duration="9383000" />
     </task>
     <task id="LOCAL-00001" summary="张宇豪：后端架构搭建">
       <created>1777084855455</created>
@@ -151,7 +131,14 @@
       <option name="project" value="LOCAL" />
       <updated>1777103811278</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="张宇豪：后端架构搭建user,cart,book,category,address,还剩下和order">
+      <created>1777257769322</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1777257769322</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -183,6 +170,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="张宇豪：后端架构搭建" />
     <MESSAGE value="张宇豪：后端架构搭建user,cart,book,category,还剩下address和order" />
-    <option name="LAST_COMMIT_MESSAGE" value="张宇豪：后端架构搭建user,cart,book,category,还剩下address和order" />
+    <MESSAGE value="张宇豪：后端架构搭建user,cart,book,category,address,还剩下和order" />
+    <option name="LAST_COMMIT_MESSAGE" value="张宇豪：后端架构搭建user,cart,book,category,address,还剩下和order" />
   </component>
 </project>
