@@ -170,4 +170,118 @@ public class OrderServiceImpl implements OrderService {
         pageResult.setSize(limit);
         return pageResult;
     }
+
+    @Override
+    public OrderVO getOrderDetail(Long userId, Long orderId) {
+        // 1. 查询订单主表，过滤已逻辑删除的订单
+        Order order = orderMapper.selectOne(
+                Wrappers.lambdaQuery(Order.class)
+                        .eq(Order::getId, orderId)
+                        .eq(Order::getDeleted, 0)
+        );
+
+        // 2. 校验订单是否存在
+        if (order == null) {
+            throw new BizException(ResultEnum.DATA_NOT_EXIST);
+        }
+
+        // 3. 越权校验：只能查询当前登录用户自己的订单
+        if (!order.getUserId().equals(userId)) {
+            throw new BizException(ResultEnum.FORBIDDEN);
+        }
+
+        // 4. 查询该订单的商品明细
+        List<OrderItem> itemList = orderItemMapper.selectList(
+                Wrappers.lambdaQuery(OrderItem.class)
+                        .eq(OrderItem::getOrderId, orderId)
+        );
+
+        // 5. 组装返回VO
+        OrderVO vo = new OrderVO();
+        BeanUtils.copyProperties(order, vo);
+
+        // 订单项转VO
+        List<OrderItemVO> itemVOList = itemList.stream().map(item -> {
+            OrderItemVO itemVO = new OrderItemVO();
+            BeanUtils.copyProperties(item, itemVO);
+            return itemVO;
+        }).collect(Collectors.toList());
+
+        vo.setItems(itemVOList);
+        return vo;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void cancelOrder(Long userId, Long orderId) {
+        // 1. 查询订单主表
+        Order order = orderMapper.selectOne(
+                Wrappers.lambdaQuery(Order.class)
+                        .eq(Order::getId, orderId)
+                        .eq(Order::getDeleted, 0)
+        );
+
+        // 2. 订单不存在校验
+        if (order == null) {
+            throw new BizException(ResultEnum.DATA_NOT_EXIST);
+        }
+
+        // 3. 越权校验：只能取消自己的订单
+        if (!order.getUserId().equals(userId)) {
+            throw new BizException(ResultEnum.FORBIDDEN);
+        }
+
+        // 4. 订单状态校验：只能取消【待付款】的订单
+        if (order.getStatus() != 0) {
+            throw new BizException(ResultEnum.ORDER_STATUS_ERROR);
+        }
+
+        // 5. 更新订单状态为已取消（状态2）
+        order.setStatus(2);
+        orderMapper.updateById(order);
+
+        // 6. 查询订单商品明细，回滚库存
+        List<OrderItem> itemList = orderItemMapper.selectList(
+                Wrappers.lambdaQuery(OrderItem.class)
+                        .eq(OrderItem::getOrderId, orderId)
+        );
+
+        // 循环回滚每个商品的库存
+        for (OrderItem item : itemList) {
+            // 库存+数量（订单取消，把扣掉的库存加回去）
+            bookMapper.updateStock(item.getProductId(), item.getQuantity());
+        }
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void payOrder(Long userId, Long orderId, Integer payMethod) {
+        // 1. 查询订单主表，过滤已删除订单
+        Order order = orderMapper.selectOne(
+                Wrappers.lambdaQuery(Order.class)
+                        .eq(Order::getId, orderId)
+                        .eq(Order::getDeleted, 0)
+        );
+
+        // 2. 订单不存在校验
+        if (order == null) {
+            throw new BizException(ResultEnum.DATA_NOT_EXIST);
+        }
+
+        // 3. 越权校验：只能支付自己的订单
+        if (!order.getUserId().equals(userId)) {
+            throw new BizException(ResultEnum.FORBIDDEN);
+        }
+
+        // 4. 订单状态校验：只能支付【待付款】的订单
+        if (order.getStatus() != 0) {
+            throw new BizException(ResultEnum.ORDER_STATUS_ERROR);
+        }
+
+        // 5. 更新订单状态、支付方式、支付时间
+        order.setStatus(1);          // 1=已支付
+        order.setPayType(payMethod); // 设置支付方式
+        order.setPayTime(LocalDateTime.now()); // 记录支付时间
+        orderMapper.updateById(order);
+    }
 }

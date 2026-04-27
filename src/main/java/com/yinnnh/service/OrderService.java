@@ -10,4 +10,10 @@ public interface OrderService {
     Long createOrder(Long userId, OrderCreateDTO dto);
 
     PageResult<OrderVO> getUserOrderList(Long userId, Integer status, Integer page, Integer limit);
+
+    OrderVO getOrderDetail(Long userId, Long id);
+
+    void cancelOrder(Long userId, Long id);
+
+    void payOrder(Long userId, Long id, Integer payMethod);
 }

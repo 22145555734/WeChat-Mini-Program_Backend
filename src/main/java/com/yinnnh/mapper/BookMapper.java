@@ -34,4 +34,11 @@ public interface BookMapper extends BaseMapper<Book> {
 
     // 关键词搜索图书
     List<Book> selectSearchBooks(@Param("dto") BookDTO bookDTO);
+
+
+    @Update("UPDATE book SET stock = stock + #{quantity} WHERE id = #{bookId} AND deleted = 0")
+    int updateStock(
+            @Param("bookId") Long bookId,
+            @Param("quantity") Integer quantity
+    );
 }

@@ -24,7 +24,8 @@ public enum ResultEnum {
 
     DATA_NOT_EXIST(4010721, "数据不存在"),
 
-    STOCK_NOT_ENOUGH(4040721, "库存不足");
+    STOCK_NOT_ENOUGH(4040721, "库存不足"),
+    ORDER_STATUS_ERROR(4040721, "订单状态错误");
 
     private final Integer code;
     private final String msg;
