@@ -6,6 +6,7 @@ import com.yinnnh.pojo.entity.Book;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -20,6 +21,9 @@ public interface BookMapper extends BaseMapper<Book> {
     @Select("select * from book where deleted = 0")
     List<Book> selectNewBookList();
 
+    @Update("UPDATE book SET stock = stock - #{quantity}, update_time = NOW() " +
+            "WHERE id = #{bookId} AND stock >= #{quantity} AND deleted = 0")
+    int decreaseStock(@Param("bookId") Long bookId, @Param("quantity") Integer quantity);
 
     //selectbyid在mp
 

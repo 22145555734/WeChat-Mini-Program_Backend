@@ -1,5 +1,7 @@
 package com.yinnnh.pojo.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,6 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Book {
+    @TableId(type = IdType.AUTO) // 改成数据库自增
     private Long id;                // 图书ID（主键自增）
     private String title;           // 书名
     private String author;          // 作者

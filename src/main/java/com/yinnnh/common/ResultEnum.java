@@ -22,7 +22,9 @@ public enum ResultEnum {
     // 服务端错误 5xx
     SERVER_ERROR(5000721, "0d000721服务器异常"),
 
-    DATA_NOT_EXIST(4010721, "数据不存在或该书已售空");
+    DATA_NOT_EXIST(4010721, "数据不存在"),
+
+    STOCK_NOT_ENOUGH(4040721, "库存不足");
 
     private final Integer code;
     private final String msg;

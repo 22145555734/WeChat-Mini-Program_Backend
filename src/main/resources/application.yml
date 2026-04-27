@@ -32,6 +32,7 @@ mybatis-plus:
       logic-delete-value: 1
       # 逻辑未删除值（正常数据为0）
       logic-not-delete-value: 0
+      id-type: auto # 全局主键策略改为数据库自增
 
 
 

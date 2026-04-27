@@ -37,7 +37,7 @@ public class LoginInterceptor implements HandlerInterceptor {
         }
 
         // 3. 从请求头获取Token，兼容前端带Bearer前缀的写法
-        String token = request.getHeader("token");
+        String token = request.getHeader("Authorization");
         if (token != null && token.startsWith("Bearer ")) {
             token = token.substring(7);
         }
