@@ -50,7 +50,7 @@ public class UserController {
     }
 
     // 更新用户信息
-    @PutMapping("/api/user/profile")
+    @PutMapping("/api/auth/profile")
     public Result<String> updateProfile(@RequestBody User user) {
         Long userId = UserContext.getUserId();
         user.setId(userId);

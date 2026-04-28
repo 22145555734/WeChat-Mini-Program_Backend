@@ -71,13 +71,11 @@ public class LoginInterceptor implements HandlerInterceptor {
      * 配置公开接口列表：所有不需要登录就能访问的接口都加在这里
      */
     private boolean isPublicUri(String uri) {
-        return uri.startsWith("/api/auth/login")    // 登录接口
-                || uri.startsWith("/api/categories") // 分类列表（你当前报错的接口）
-                || uri.startsWith("/api/book/hot")   // 热门书
-                || uri.startsWith("/api/book/new")   // 新书
-                || uri.startsWith("/api/book/")      // 图书详情、分类分页、搜索
-                || uri.startsWith("/api/auth/register")
-                ;
+        return uri.startsWith("/api/auth/login")      // 登录
+                || uri.startsWith("/api/auth/register")   // 注册
+                || uri.startsWith("/api/banners")         // ✅ 轮播图
+                || uri.startsWith("/api/categories")      // ✅ 分类
+                || uri.startsWith("/api/books");          // ✅ 所有图书接口（列表/热门/新书）
     }
 
     /**
